@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-v="f66370a127">
+<html lang="ja" data-v="2b8ce17568">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>信州ドライブシミュレーター</title>
-<link rel="stylesheet" href="css/style.css?v=f66370a127">
+<link rel="stylesheet" href="css/style.css?v=2b8ce17568">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
 <body>
@@ -41,15 +41,25 @@
   <p id="tTicket"></p>
   <button id="tCourse" class="tPick" aria-label="コースを選ぶ"></button>
   <button id="tCar" class="tPick" aria-label="車を選ぶ"></button>
-  <button id="tCry" class="tPick" aria-label="黒いCR-Yと走る"></button>
+  <button id="tCry" class="tPick" aria-label="黒いCR-Yに挑戦"></button>
   <button id="tZukan" class="tPick" aria-label="信州図鑑"></button>
-  <button id="tCryEnd" class="tPick" aria-label="モードを終わる"></button>
   <button id="startBtn" data-first aria-label="スタート"></button>
   <div id="tItems">
     <button id="tSky"></button><button id="tGhost"></button><button id="tLesson"></button><button id="tReplay"></button><button id="tRank"></button><button id="tSet"></button><button id="tFullT"></button>
   </div>
   <p id="tNote">架空の走行を楽しむドライブシミュレーターです。実際の道路では交通ルールを守り、安全運転をお願いします。</p>
   <span id="titleVer"></span>
+</div>
+
+<div id="cry" class="layer" data-spatial>
+  <div id="cryBox">
+    <div class="cyHead"><h2>黒いCR-Yに挑戦</h2><button id="cryClose" aria-label="閉じる"></button></div>
+    <button id="crySw" role="switch" data-first><span>いっしょに走る</span><small id="crySwT"></small><s class="sw"></s></button>
+    <div id="cryLv"></div>
+    <div id="cryCups"></div>
+    <p class="cyText">今選んでいるコースのスタートラインで、黒いCR-Yが待っています。先にゴールすると、コースと向きごとにトロフィーが残ります。</p>
+    <div id="cryCar"></div>
+  </div>
 </div>
 
 <div id="result" class="layer" data-spatial>
@@ -196,6 +206,6 @@
   <div class="btns"><button id="mapNext">次へ</button><button id="mapSkip">とばす</button><button id="mapCancel">やめる</button></div>
 </div>
 
-<script type="module" src="js/main.js?v=f66370a127"></script>
+<script type="module" src="js/main.js?v=2b8ce17568"></script>
 </body>
 </html>
