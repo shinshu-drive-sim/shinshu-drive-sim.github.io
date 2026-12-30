@@ -7,7 +7,9 @@ float seaN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return
     else if (seasonN < 2.5) c = L * (vSeaH < 0.24 ? vec3(3.0, 0.50, 0.22) : vSeaH < 0.52 ? vec3(2.9, 0.95, 0.18) : vSeaH < 0.80 ? vec3(2.5, 1.45, 0.20) : vec3(1.35, 1.05, 0.35));
     else { c = (L * 1.5 + 0.05) * vec3(1.22, 1.0, 0.86) * (0.8 + vSeaH * 0.4); c = mix(c, vec3(0.64, 0.68, 0.74), smoothstep(0.1, 0.8, up) * cov * (0.45 + vSeaH * 0.4)); }`,cedar:`if (seasonN < 0.5) c *= vec3(1.1, 1.1, 0.95);
     else if (seasonN < 2.5) c *= vec3(1.12, 0.96, 0.85);
-    else { c *= vec3(0.95, 0.9, 0.95); c = mix(c, vec3(0.66, 0.71, 0.78), smoothstep(0.12, 0.42, up) * cov * (0.35 + vSeaH * 0.5)); }`,roof:"if (seasonN > 2.5) c = mix(c, vec3(0.70, 0.75, 0.82), smoothstep(0.6, 0.8, up) * smoothstep(0.1, 0.7, cov));"};export function seasonal(mat,kind){mat.onBeforeCompile=s=>{s.uniforms.seasonN=S.seasonN;s.uniforms.highSnow=HS;s.vertexShader=vary+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
+    else { c *= vec3(0.95, 0.9, 0.95); c = mix(c, vec3(0.66, 0.71, 0.78), smoothstep(0.12, 0.42, up) * cov * (0.35 + vSeaH * 0.5)); }`,larch:`if (seasonN < 0.5) c *= vec3(1.35, 1.32, 0.8);
+    else if (seasonN < 2.5) c = L * mix(vec3(2.05, 1.16, 0.30), vec3(1.75, 1.18, 0.36), vSeaH);
+    else { c = (L * 1.2 + 0.05) * vec3(1.18, 0.95, 0.76) * (0.8 + vSeaH * 0.4); c = mix(c, vec3(0.64, 0.68, 0.74), smoothstep(0.15, 0.7, up) * cov * 0.4); }`,roof:"if (seasonN > 2.5) c = mix(c, vec3(0.70, 0.75, 0.82), smoothstep(0.6, 0.8, up) * smoothstep(0.1, 0.7, cov));"};export function seasonal(mat,kind){mat.onBeforeCompile=s=>{s.uniforms.seasonN=S.seasonN;s.uniforms.highSnow=HS;s.vertexShader=vary+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
   { vec4 q = vec4( transformed, 1.0 ); vSeaH = 0.5;
   #ifdef USE_INSTANCING
     q = instanceMatrix * q; vec2 k = fract( instanceMatrix[3].xz * vec2( 0.1731, 0.2917 ) ); vSeaH = fract( ( k.x + k.y * 1.7 ) * 7.13 + k.x * k.y * 31.7 );
